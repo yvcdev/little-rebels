@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juega Little Rebels</title>
+<meta name="description" content="Te están retando en Little Rebels: criaturas adorables que se esconden, se disfrazan y se lanzan semillas.">
+<meta property="og:title" content="Te están retando en Little Rebels">
+<meta property="og:description" content="Criaturas adorables, cero piedad. Entra y juega.">
+<meta property="og:image" content="https://yvcdev.github.io/little-rebels/tarjeta.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icono.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="reto">
+<main>
+<a class="logo" href="./"><span>Little</span><strong>Rebels</strong></a>
+<img class="tropa" src="criaturas.webp" width="1600" height="493" alt="Cinco criaturas del juego">
+<h1 id="quien">Te están retando</h1>
+<p id="dice">Entra a la isla, escóndete a la vista y demuestra quién aguanta más.</p>
+<div class="tiendas">
+<a class="tienda" id="android" href="https://play.google.com/store/apps/details?id=com.bemytech.littlerebels"><small>Android</small>Google Play</a>
+<a class="tienda" id="iphone" href="https://apps.apple.com/app/id6853171983"><small>iPhone y iPad</small>App Store</a>
+</div>
+<p class="pronto" id="pronto">Estamos terminando la revisión en las tiendas. Si el botón todavía no abre, vuelve en unos días.</p>
+<p><a href="./">¿De qué se trata?</a></p>
+</main>
+<script>
+// ?de=Nombre: quién invita. Solo letras y números, como los nombres del juego.
+var de = (new URLSearchParams(location.search).get('de') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 14);
+if (de) { document.getElementById('quien').textContent = '¡' + de + ' te reta!'; document.title = de + ' te reta en Little Rebels'; document.getElementById('dice').textContent = 'Entra, busca a ' + de + ' en Amigos y caigan en el mismo equipo. O en equipos contrarios.'; }
+// Cada celular ve primero su tienda.
+var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
+if (ios) document.getElementById('android').remove(); else if (android) document.getElementById('iphone').remove();
+</script>
+</body>
+</html>
